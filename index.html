@@ -681,7 +681,9 @@ function applyData(d){
   S.done=(d.done&&typeof d.done==='object')?d.done:{};S.adj=(d.adj&&typeof d.adj==='object')?d.adj:{};S.u=d.u||0;
   return true;
 }
-(function load(){var r=lsGet();if(!r)return;try{applyData(JSON.parse(r))}catch(e){}})();
+/* Starting point: progress logged before moving to this app. Used only when this phone has no saved data yet. */
+var SEED={"adj":{"leg.0":-120,"leg.1":-90,"leg.2":-60,"leg.3":-90,"leg.4":-45,"leg.5":-30,"leg.6":-30,"leg.7":-45,"pull.0":-90,"pull.1":-90,"pull.2":-90,"pull.3":-60,"pull.4":-30,"pull.5":-45,"pull.6":-60,"pull.7":-45,"push.0":-120,"push.1":-90,"push.2":-90,"push.3":-30,"push.4":-30,"push.5":-45,"push.6":-30,"push.7":-30},"day":"push","week":4,"u":1796207512457,"done":{"1:leg:0":1,"1:leg:2":1,"1:leg:3":1,"1:leg:4":1,"1:leg:5":1,"1:leg:6":1,"1:leg:7":1,"1:pull:0":1,"1:pull:1":1,"1:pull:2":1,"1:pull:3":1,"1:pull:4":1,"1:pull:5":1,"1:pull:6":1,"1:pull:7":1,"1:push:0":1,"1:push:1":1,"1:push:2":1,"1:push:3":1,"1:push:4":1,"1:push:5":1,"1:push:6":1,"1:push:7":1,"2:pull:0":1,"2:pull:1":1,"2:pull:2":1,"2:pull:3":1,"2:pull:6":1,"2:pull:7":1,"2:push:0":1,"2:push:1":1,"2:push:5":1,"3:leg:0":1,"3:leg:1":1,"3:leg:2":1,"3:leg:3":1,"3:leg:4":1,"3:leg:5":1,"3:leg:6":1,"3:leg:7":1,"3:pull:0":1,"3:pull:1":1,"3:pull:2":1,"3:pull:3":1,"3:pull:5":1,"3:pull:6":1,"3:pull:7":1,"3:push:0":1,"3:push:1":1,"3:push:2":1,"3:push:3":1,"3:push:4":1,"3:push:5":1,"3:push:6":1,"3:push:7":1,"4:leg:0":1,"4:leg:1":1,"4:leg:2":1,"4:leg:3":1,"4:leg:4":1,"4:leg:5":1,"4:leg:6":1,"4:leg:7":1,"4:pull:0":1,"4:pull:1":1,"4:pull:2":1,"4:pull:3":1,"4:pull:4":1,"4:pull:5":1,"4:pull:6":1,"4:pull:7":1,"4:push:0":1,"4:push:1":1,"4:push:2":1,"4:push:3":1,"4:push:4":1,"4:push:5":1,"4:push:6":1,"4:push:7":1,"5:pull:0":1,"5:pull:2":1,"5:pull:5":1,"5:pull:7":1}};
+(function load(){var r=lsGet();if(r){try{if(applyData(JSON.parse(r)))return}catch(e){}}applyData(SEED);lsSet(JSON.stringify(snapshot()))})();
 function dk(w,d,i){return w+':'+d+':'+i}
 function isDone(w,d,i){return !!S.done[dk(w,d,i)]}
 function dayCount(w,d){var n=0;for(var i=0;i<8;i++)if(isDone(w,d,i))n++;return n}
